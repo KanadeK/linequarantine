@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linequarantine"
+version = "0.1.0"
+description = "Split JSONL records with a byte ledger and exact reconstruction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "KanadeK"}]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Environment :: Console"]
+
+[project.urls]
+Repository = "https://github.com/KanadeK/linequarantine"
+Issues = "https://github.com/KanadeK/linequarantine/issues"
+
+[project.scripts]
+linequarantine = "linequarantine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607"]
+"examples/**" = ["S603", "S607"]
+
+[tool.coverage.run]
+source = ["linequarantine"]
+
+[tool.coverage.report]
+show_missing = true

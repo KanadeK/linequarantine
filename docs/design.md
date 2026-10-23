@@ -1,0 +1,11 @@
+# Design and acceptance
+
+User workflow: select a stable JSONL file → split once into a new directory → ingest/review accepted records → retain rejected bytes and receipt → verify or reconstruct the exact source. The complete workflow is useful without any external service or schema configuration.
+
+The binary reader takes at most `max_line_bytes + 1` bytes to classify a candidate. Oversize records drain in 64 KiB chunks. Valid-sized records are UTF-8-decoded and checked with a fixed 128-container preflight plus Python's JSON parser; duplicate-key hooks and constant hooks reject ambiguity. Number lexemes are syntax-checked without magnitude conversion. Original bytes, never serialized JSON replacements, go into the two streams. A sequential ledger indexes original and stream offsets and hashes. The receipt is the completion marker and never includes input paths or values.
+
+Verification checks fixed artifact names and regular files, metadata types, byte hashes, offset continuity, ledger lengths, individual record digests, total source digest and counts. It does not trust a user-provided path inside a manifest. Reconstruction creates a new file exclusively and removes it if any verification fails. This is integrity checking against a trusted receipt, not signed provenance or a sandbox for a hostile concurrently changing directory.
+
+Acceptance: lossless binary round-trip over mixed valid/invalid records, CRLF, final line without LF, UTF-8 errors, nested duplicate keys, large numbers, null/scalars, oversize records, the 128/129-depth boundary, empty input, data/receipt/ledger corruption, no-clobber behavior, metadata privacy, CLI status codes and clean wheel installation. POSIX mode/symlink tests run on POSIX CI; Windows tests must not claim to exercise POSIX ACL semantics. No source is changed. A missing or inconsistent receipt is a failure.
+
+Research on 2026-10-23: [JSON Lines](https://jsonlines.org/) defines the format; [jsonlines](https://github.com/wbolster/jsonlines/blob/master/jsonlines/jsonlines.py) explicitly supports silently skipping invalid input; [tranfi](https://github.com/tranfi/tranfi) and [datasieve](https://github.com/vipul21435/datasieve) already offer different quarantine workflows. Our implementation targets byte accounting and reversible segregation, not a general ETL engine. No implementation was copied.
