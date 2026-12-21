@@ -1,7 +1,7 @@
 # LineQuarantine
 
 [![CI](https://github.com/KanadeK/linequarantine/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/linequarantine/actions/workflows/ci.yml)
-[简体中文](README.zh-CN.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [MITNC-1.0](LICENSE)
 
 Keep useful JSONL records without silently losing the bad ones. LineQuarantine splits a file into accepted and rejected **original bytes**, records line numbers and byte offsets, and can reconstruct the entire input exactly—even invalid UTF-8, CRLF and a missing final newline.
 
